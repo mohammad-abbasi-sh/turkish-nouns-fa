@@ -1,0 +1,95 @@
+---
+description: Turkish noun declension for Persian speakers — use the bundled engine, never guess a form
+globs:
+  - "**/*.py"
+  - "**/*.md"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+alwaysApply: true
+---
+
+# Turkish noun declension for Persian speakers
+
+Persian has no noun cases and no suffixes on nouns: every Turkish
+noun changes its form by case, plural and possessive, and the suffixes
+stack in a fixed order (root + plural + possessive + case:
+`evlerimizden` = ev + ler + imiz + den, «از خانه‌های ما»). Vowels
+harmonize with the stem, final consonants soften or double before
+vowel-initial suffixes, some stems drop a vowel (`şehir` → `şehri`),
+and a few words break harmony entirely (`saat` → `saati`, `saatte`,
+`saatler`). When writing or correcting Turkish for Persian-speaking
+learners, **never guess a noun form** — use the bundled deterministic
+engine, or this skill's tables.
+
+## Rules
+
+1. **Look it up, don't guess.** Run the engine in
+   `skills/turkish-nouns-fa/scripts/turkish_nouns.py` (stdlib only,
+   no downloads):
+
+   ```bash
+   python3 scripts/turkish_nouns.py decline <noun> [--case C] [--plural] [--possessive P] [--json]
+   python3 scripts/turkish_nouns.py check-form <noun> <form>
+   python3 scripts/turkish_nouns.py rules <noun>     # Persian explanation
+   python3 scripts/turkish_nouns.py check "<sentence>"
+   ```
+
+   It prints the form with a morpheme breakdown (`evlerimizden` =
+   `ev + ler + imiz + den`). If the noun is not in the curated A1–B1
+   list (`data/nouns.json`, 120 nouns), say so — do not invent a
+   form.
+
+2. **The six cases.** Nominative — · accusative -(y)I (را، مفعول
+   مشخص) · dative -(y)A (به) · locative -DA (در) · ablative -DAn
+   (از) · genitive -(n)In (اضافه). The possessives are -(I)m,
+   -(I)n, -(s)I, -(I)mIz, -(I)nIz, -(lAr)I. The genitive +
+   possessive pair builds the Persian ezafe: `evin kapısı` = «درِ
+   خانه».
+
+3. **Suffix order is fixed.** Root + plural + possessive + case:
+   `evlerimizden`, never `*evimler`. No vowel drop after the
+   plural: `şehirlerim`, not `*şehrilerim`.
+
+4. **Vowel harmony.** 2-way (e/a) for -lAr, -DA, -DAn; 4-way
+   (ı/i/u/ü) for -(y)I, -(n)In and the possessives. Buffers after
+   vowel-final stems: `y` for the accusative/dative (`arabayı`,
+   `arabaya`), `s` for 3sg possessive (`arabası`), `n` before a
+   case suffix (`evine`, `evini`, `evinin`).
+
+5. **Softening, drop, doubling — before vowel-initial suffixes
+   only.** *kitap → kitabı, ağaç → ağacı, renk → rengi*;
+   *şehir → şehri, vakit → vakti, gönül → gönlü* (drop); *hak →
+   hakkı, hat → hattı* (doubling). Before consonant-initial
+   suffixes the plain stem stays: *kitapta, şehirde, hakta*.
+   Loanwords that never soften: *saat → saati, millet → milleti*.
+   After a voiceless consonant the locative/ablative start with
+   `t`: *kitapta, ağaçtan, saatte*; elsewhere `d`: *evde,
+   denizden*.
+
+6. **Front-harmony exceptions are lexical, not predictable.**
+   *saat → saati, saatte, saatler* and *şefkat → şefkati* take
+   front suffixes, but neighbours with the same -at ending stay
+   back: *hayat → hayatı, sanat → sanatı*. Never generalize the
+   exception.
+
+7. **Proper nouns and su.** Proper nouns take an apostrophe, never
+   soften and take no plural: *İstanbul'da, Türkiye'nin,
+   Ankara'yı*. `su` takes a `y` buffer everywhere: *suyu, suya,
+   suda, sudan, suyun*.
+
+8. **Be conservative.** The checker only flags what it can decide
+   (wrong case for the verb, wrong harmony, unsoftened consonant,
+   missing vowel drop, wrong suffix order, missing possessive
+   after a genitive, bare specific object). No finding is not
+   proof of correctness — say so. Never flag a word the engine
+   does not know.
+
+## References
+
+- `skills/turkish-nouns-fa/references/case-tables.md` — the full
+  six-case tables for twenty nouns, including the irregulars.
+- `skills/turkish-nouns-fa/references/possessive-guide.md` —
+  possessive + genitive constructions with Persian translations
+  and the common traps.
